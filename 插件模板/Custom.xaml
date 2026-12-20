@@ -1,0 +1,26 @@
+﻿<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <TextBlock Text="欢迎使用我的插件" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
+  <TextBlock Text="这个页面由 Custom.xaml 定义。每个控件的 Tag 属性就是一条功能指令，完整说明见 README.txt。" FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+  <TextBlock Text="一、可开关的接口 / 下载地址优化（URL 重写）" FontSize="14" FontWeight="Bold" Margin="0,6,0,4"/>
+  <CheckBox Content="GitHub Raw 走 gh-proxy 加速" Tag="mirror|gh_proxy_raw|https://raw.githubusercontent.com/|https://gh-proxy.com/https://raw.githubusercontent.com/|false" Margin="0,2"/>
+  <CheckBox Content="GitHub 下载走 gh-proxy 加速" Tag="mirror|gh_proxy_github|https://github.com/|https://gh-proxy.com/https://github.com/|false" Margin="0,2"/>
+
+  <TextBlock Text="二、启动器设置开关（勾选即写入对应设置项）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
+  <CheckBox Content="启动游戏前自动优化内存分配（LaunchArgumentRam）" Tag="setting|LaunchArgumentRam|true|false" Margin="0,2"/>
+
+  <TextBlock Text="三、插件自己的开关（状态保存在插件状态里）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
+  <CheckBox Content="示例开关（仅保存状态）" Tag="state|demo_switch|true" Margin="0,2"/>
+
+  <TextBlock Text="四、插件附带包（本地部署工具）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
+  <TextBlock Text="压缩包里的其它文件会原样解压到插件目录，这里是 tools 文件夹里的示例脚本和 bundle.zip。" FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,0,0,6"/>
+  <WrapPanel>
+    <Button Content="打开 tools 文件夹" Tag="open|tools" Padding="12,4" Margin="0,0,8,6" MinHeight="28"/>
+    <Button Content="运行 tools\hello.bat" Tag="run|tools/hello.bat" Padding="12,4" Margin="0,0,8,6" MinHeight="28"/>
+    <Button Content="解压 bundle.zip 到 tools\unzipped" Tag="extract|bundle.zip|tools/unzipped" Padding="12,4" Margin="0,0,8,6" MinHeight="28"/>
+    <Button Content="下载示例文件到 tools（联网）" Tag="download|https://www.example.com/|tools/example.html" Padding="12,4" Margin="0,0,8,6" MinHeight="28"/>
+  </WrapPanel>
+
+  <TextBlock Text="五、Clash 网络管家指令（可选）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
+  <TextBlock Text="内置的 Clash 网络管家插件就是用同一套 Tag 指令搭出来的：Tag=&quot;clash|vpn&quot;，以及 clash|refresh_subs、clash|apply_sub、clash|add_sub、clash|del_sub、clash|refresh_nodes、clash|select_node、clash|test_delay；配合 Name=&quot;Info&quot;、&quot;SubList&quot;、&quot;SubUrl&quot;、&quot;SubName&quot;、&quot;GroupList&quot;、&quot;NodeList&quot;、&quot;DelaySummary&quot;、&quot;DelayList&quot; 这些控件使用。" FontSize="12" Opacity="0.65" TextWrapping="Wrap"/>
+</StackPanel>

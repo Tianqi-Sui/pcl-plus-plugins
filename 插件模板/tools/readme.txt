@@ -1,1 +1,1 @@
-﻿这里是插件附带包（tools 文件夹）。可以放需要部署的工具软件、脚本或源码；在 Custom.xaml 里用 run|tools/xxx.bat 或 open|tools 调用。
+﻿这里是插件附带包（tools 文件夹）。可以放需要部署的工具软件、脚本或源码；在 Custom.xaml 里用 run|tools/xxx.bat、tool|tools/xxx.exe|... 或 open|tools 调用。

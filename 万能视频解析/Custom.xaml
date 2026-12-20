@@ -1,0 +1,41 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <TextBlock Text="粘贴 Bilibili / 抖音的分享链接或整段分享文案，长链、短链、BV/av 号都会自动识别。" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+  <TextBlock Text="1. 输入链接" FontSize="13" FontWeight="Bold" Margin="0,2,0,5"/>
+  <TextBox Name="LinkInput" Height="48" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Center" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8" ToolTip="可以直接粘贴整段分享文案，例如：复制打开抖音… https://v.douyin.com/xxxx/"/>
+
+  <TextBlock Text="2. 解析并选择清晰度" FontSize="13" FontWeight="Bold" Margin="0,4,0,5"/>
+  <Grid Margin="0,0,0,8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="清晰度" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <ComboBox Name="QualityList" Grid.Column="1" Height="32" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+    <Button Content="解析链接" Tag="tool|tools/VideoParser.exe|resolve &quot;{LinkInput}&quot;|StatusText|QualityList" Grid.Column="2" Height="32" Padding="14,0" Margin="0,0,8,0"/>
+    <Button Content="下载所选" Tag="tool|tools/VideoParser.exe|download &quot;{LinkInput}&quot; &quot;{QualityList}&quot; &quot;{SaveDir}&quot;|StatusText|" Grid.Column="3" Height="32" Padding="14,0"/>
+  </Grid>
+
+  <TextBlock Text="3. 保存目录（留空则保存到 下载\PCL+万能视频解析）" FontSize="12" Opacity="0.7" Margin="0,0,0,4"/>
+  <Grid Margin="0,0,0,8">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBox Name="SaveDir" Height="30" VerticalContentAlignment="Center" Margin="0,0,8,0" ToolTip="例如 D:\视频；留空使用默认目录：用户目录\Downloads\PCL+万能视频解析，支持 %USERPROFILE% 等环境变量"/>
+    <Button Content="打开下载目录" Tag="tool|tools/VideoParser.exe|opendir &quot;{SaveDir}&quot;|StatusText|" Grid.Column="1" Height="30" Padding="12,0"/>
+  </Grid>
+
+  <Border Height="1" Background="#22000000" Margin="0,2,0,8"/>
+  <TextBlock Text="运行状态" FontSize="12.5" FontWeight="Bold" Margin="0,0,0,4"/>
+  <TextBlock Name="StatusText" Text="等待输入链接。" FontSize="12.5" Opacity="0.85" TextWrapping="Wrap" MinHeight="42" Margin="0,0,0,8"/>
+
+  <Border Height="1" Background="#22000000" Margin="0,2,0,8"/>
+  <TextBlock Text="功能说明" FontSize="13" FontWeight="Bold" Margin="0,0,0,4"/>
+  <TextBlock Text="• Bilibili：支持 BV / av / b23.tv 短链，列出源视频可用清晰度（如 1080P、720P、480P、360P）；1080P 及以上会自动用 ffmpeg 合并音视频（自动检测 C:\ffmpeg\bin\ffmpeg.exe、PATH 或 tools\ffmpeg.exe）。" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="0,2,0,2"/>
+  <TextBlock Text="• 抖音视频：支持 v.douyin.com 短链、video 长链与分享文案，可选最高画质 / 720P / 360P，下载无水印 MP4。" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="0,2,0,2"/>
+  <TextBlock Text="• 抖音图文：在保存目录下按图文标题自动创建子目录（非法字符自动忽略），图片 / 实况依次命名为 p1.jpg、p2.jpg…；实况图同时保存 pN.jpg 与 pN.mp4。" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="0,2,0,2"/>
+  <TextBlock Text="• 解析失败时请确认链接可公开访问；作品被删除、设私密或仅好友可见时无法解析。" FontSize="12" Opacity="0.55" TextWrapping="Wrap" Margin="0,4,0,0"/>
+</StackPanel>

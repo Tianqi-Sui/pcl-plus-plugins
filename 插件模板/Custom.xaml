@@ -23,4 +23,14 @@
 
   <TextBlock Text="五、Clash 网络管家指令（可选）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
   <TextBlock Text="内置的 Clash 网络管家插件就是用同一套 Tag 指令搭出来的：Tag=&quot;clash|vpn&quot;，以及 clash|refresh_subs、clash|apply_sub、clash|add_sub、clash|del_sub、clash|refresh_nodes、clash|select_node、clash|test_delay；配合 Name=&quot;Info&quot;、&quot;SubList&quot;、&quot;SubUrl&quot;、&quot;SubName&quot;、&quot;GroupList&quot;、&quot;NodeList&quot;、&quot;DelaySummary&quot;、&quot;DelayList&quot; 这些控件使用。" FontSize="12" Opacity="0.65" TextWrapping="Wrap"/>
+<TextBlock Text="六、调用插件附带工具（tool 指令）" FontSize="14" FontWeight="Bold" Margin="0,12,0,4"/>
+  <TextBlock Text="页面上的 TextBox / ComboBox / CheckBox / TextBlock 用 Name 命名后，可在 tool 指令里用 {控件名} 把它的值传成命令行参数；工具往标准输出打印 STATUS|文本、APPEND|文本、ITEM|显示文字|值、SELECT|值、HINT|green或red|文本，就能回写状态文字、下拉框选项、选中项和左下角提示。" FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,0,0,6"/>
+  <TextBox Name="ToolInput" Text="你好，PCL+" Margin="0,2,0,4"/>
+  <ComboBox Name="ToolMode" Width="180" HorizontalAlignment="Left" Margin="0,2,0,4">
+    <ComboBoxItem Content="模式 A" Tag="A" IsSelected="True"/>
+    <ComboBoxItem Content="模式 B" Tag="B"/>
+  </ComboBox>
+  <Button Content="运行 tools\PluginToolDemo.exe" Tag="tool|tools/PluginToolDemo.exe|run &quot;{ToolInput}&quot; &quot;{ToolMode}&quot;|ToolStatus|ToolResult" Padding="12,4" Margin="0,4,0,4" MinHeight="28" HorizontalAlignment="Left"/>
+  <ComboBox Name="ToolResult" Width="280" HorizontalAlignment="Left" Margin="0,4,0,2"/>
+  <TextBlock Name="ToolStatus" Text="尚未运行示例工具" FontSize="12" TextWrapping="Wrap" Opacity="0.8"/>
 </StackPanel>

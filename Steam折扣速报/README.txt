@@ -25,7 +25,8 @@ PCL+ 插件：Steam 折扣速报
      - 保存目录留空 → 用户目录\Downloads\PCL+Steam折扣速报；可填写绝对路径，支持 %USERPROFILE% 等环境变量。
      - 点「生成折扣速报图片」后，页面下方会直接显示 16:9 预览图，左下角弹出绿色完成提示。
      - 点「打开保存目录」可直接在资源管理器打开输出文件夹。
-     - 输出文件名：Steam折扣速报_yyyyMMdd_HHmmss.png；指定游戏时：Steam折扣速报_游戏名_yyyyMMdd_HHmmss.png。
+     - 输出文件名：Steam折扣速报_yyyyMMdd_HHmmss.png；指定游戏时：Steam折扣速报_游戏名_yyyyMMdd_HHmmss.png（同一秒多次生成会自动追加 _2、_3 等序号，不会覆盖）。
+     - 渲染时会等待无头浏览器把截图完整写完再判定成功；若浏览器启动进程提前退出，也会继续轮询 2~8 秒，避免偶发误报「无头浏览器未生成文件」。
 
 三、附带包结构
   tools/SteamDealCard.exe      主工具（命令行）：search / generate / opendir / clear
@@ -36,7 +37,8 @@ PCL+ 插件：Steam 折扣速报
   缓存与临时文件：%LOCALAPPDATA%\PCL+SteamCard\
     cache\app_<id>.json        appdetails 缓存（12 分钟）
     cache\hero_*.jpg / cap_*.jpg  封面缓存
-    work\card.html             本次生成的 HTML
+    work\card_*.html            本次生成的 HTML（每次使用独立文件名，完成后自动清理）
+    work\shot_*.png             无头浏览器临时截图（成功后复制为最终图片并清理）
 
 四、依赖说明
   • 需要本机安装 Microsoft Edge 或 Google Chrome（无头模式截图）；PCL+ 运行在 Windows 10/11 自带 Edge，通常无需额外安装。

@@ -29,6 +29,10 @@
       插件自己的开关，状态保存在 PCL\\Plugins\\state.json。
   clash|vpn
       开启 / 关闭 Clash 网络管家 VPN（启动 mihomo 核心并设置系统代理 127.0.0.1:17897）。
+  limit|分组|最多可选数|计数文本控件名|单位|超限提示
+      给同一组 CheckBox 设置最多可选数量：超过上限时自动取消当前勾选并在左下角提示；
+      计数文本控件实时显示「已选 N / 最多数 单位：选项1、选项2…」。
+      示例：Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签"。
 
   【Button（按钮）】
   open|相对路径
@@ -47,11 +51,13 @@
   clash|select_node      切换到所选节点
   clash|test_delay       并发测试所有节点延迟（结果写入 Name="DelaySummary"、"DelayList" 的文本块）
   clash 指令配合的控件 Name：Info（状态说明 TextBlock）、SubList、SubUrl、SubName、GroupList、NodeList、DelaySummary、DelayList。
-  tool|工具相对路径|参数模板|状态文本控件名|下拉框控件名（可省略）
+  tool|工具相对路径|参数模板|状态文本控件名|下拉框控件名（可省略）|图片控件名（可省略）
       运行插件目录里的 exe 工具，参数模板里用 {控件名} 读取页面控件（TextBox / ComboBox / CheckBox / TextBlock）的值；
       工具的标准输出（UTF-8）支持：STATUS|文本（设置状态文本）、APPEND|文本（追加状态文本）、
-      ITEM|显示文字|值（向下拉框添加一项）、SELECT|值（选中下拉框对应值）、HINT|green或red|文本（左下角提示）。
+      ITEM|显示文字|值（向下拉框添加一项）、SELECT|值（选中下拉框对应值）、SET|控件名|值（回写 TextBox / TextBlock）、
+      IMAGE|图片绝对路径（在第六段指定的 Image 控件中显示预览）、HINT|green或red|文本（左下角提示）。
       示例：Tag="tool|tools/PluginToolDemo.exe|run '{ToolInput}' '{ToolMode}'|ToolStatus|ToolResult"（参数里的引号也可以写成 &quot;）。
+      需要回显图片时：Tag="tool|tools/xxx.exe|generate {Input}|StatusText|ComboName|ResultImage"。
 
 四、打包：把 set.json、Custom.xaml、icon.png 以及附带包（tools 等）一起压缩成 .zip 即可；
   也可以把整个文件夹压缩（多套一层文件夹也能识别）。

@@ -1,0 +1,161 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <TextBlock Text="实时抓取 Steam 国区折扣，按热度与口碑精选 9 款游戏，生成 1280×720 的「Steam 折扣速报」信息图。" FontSize="12" Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+  <TextBlock Text="1. 指定游戏（可选）" FontSize="13" FontWeight="Bold" Margin="0,2,0,5"/>
+  <Grid Margin="0,0,0,5">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBox Name="GameQuery" Height="32" VerticalContentAlignment="Center" Margin="0,0,8,0" ToolTip="输入游戏名（支持模糊搜索，例如：黑神话 / 消光 / Dying Light），也可以直接粘贴 Steam 商店链接或 AppID"/>
+    <Button Content="搜索游戏" Grid.Column="1" Height="32" Padding="14,0" Tag="tool|tools/SteamDealCard.exe|search GameQuery={GameQuery}|SearchStatus|GameResults"/>
+  </Grid>
+  <Grid Margin="0,0,0,4">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <ComboBox Name="GameResults" Height="32" VerticalContentAlignment="Center" Margin="0,0,8,0" ToolTip="从搜索结果中选择游戏；选中后生成该游戏的专属折扣速报"/>
+    <Button Content="清除选择" Grid.Column="1" Height="32" Padding="12,0" Tag="tool|tools/SteamDealCard.exe|clear|SearchStatus|GameResults"/>
+  </Grid>
+  <TextBlock Name="SearchStatus" Text="可留空按下方筛选生成榜单；直接填游戏名后点生成，会自动采用最匹配结果。" FontSize="11.5" Opacity="0.62" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+  <TextBlock Text="2. 价格与排序" FontSize="13" FontWeight="Bold" Margin="0,2,0,5"/>
+  <Grid Margin="0,0,0,6">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="170"/>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="价格区间" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <ComboBox Name="PriceRange" Grid.Column="1" Height="32" VerticalContentAlignment="Center" SelectedIndex="0" Margin="0,0,16,0">
+      <ComboBoxItem Content="¥0–15（15 元以内）" Tag="0-15"/>
+      <ComboBoxItem Content="¥15–30" Tag="15-30"/>
+      <ComboBoxItem Content="¥30–60" Tag="30-60"/>
+      <ComboBoxItem Content="¥60–100" Tag="60-100"/>
+      <ComboBoxItem Content="¥100–200" Tag="100-200"/>
+      <ComboBoxItem Content="¥200 以上" Tag="200+"/>
+      <ComboBoxItem Content="不限价格" Tag="any"/>
+      <ComboBoxItem Content="自定义价格" Tag="custom"/>
+    </ComboBox>
+    <TextBlock Grid.Column="2" Text="排序方式" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <ComboBox Name="SortMode" Grid.Column="3" Height="32" VerticalContentAlignment="Center" SelectedIndex="0">
+      <ComboBoxItem Content="热度最高 / 评价最好" Tag="hot"/>
+      <ComboBoxItem Content="评价最好" Tag="rating"/>
+      <ComboBoxItem Content="折扣力度最大" Tag="discount"/>
+      <ComboBoxItem Content="价格从低到高" Tag="price_asc"/>
+    </ComboBox>
+  </Grid>
+  <Grid Margin="0,0,0,4">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="92"/>
+      <ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="92"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="自定义最低价 ¥" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox Name="MinPrice" Grid.Column="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+    <TextBlock Grid.Column="2" Text="最高价 ¥" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox Name="MaxPrice" Grid.Column="3" Height="30" VerticalContentAlignment="Center" Margin="0,0,10,0"/>
+    <TextBlock Grid.Column="4" Text="仅「自定义价格」生效；最高价可留空" FontSize="11" Opacity="0.55" VerticalAlignment="Center"/>
+  </Grid>
+  <TextBlock Text="说明：筛选仅保留正在打折的游戏，价格均为 Steam 国区人民币（CNY）实付价。" FontSize="11" Opacity="0.55" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+  <Expander Header="游戏类型（可选，默认收起，展开多选）" IsExpanded="False" Margin="0,0,0,6">
+    <WrapPanel Margin="2,8,2,4">
+      <CheckBox Name="TypeAction" Content="动作" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeAdventure" Content="冒险" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeCasual" Content="休闲" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeIndie" Content="独立" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeMMO" Content="大型多人在线" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeRacing" Content="竞速" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeRPG" Content="角色扮演" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeSimulation" Content="模拟" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeSports" Content="体育" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeStrategy" Content="策略" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeEarlyAccess" Content="抢先体验" Margin="0,0,18,8"/>
+      <CheckBox Name="TypeFreeToPlay" Content="免费开玩" Margin="0,0,18,8"/>
+    </WrapPanel>
+  </Expander>
+
+  <Expander Header="标签筛选（可选，默认收起，最多选 8 个）" IsExpanded="False" Margin="0,0,0,10">
+    <StackPanel Margin="2,8,2,4">
+      <TextBlock Name="TagCountText" Text="已选 0 / 8 个标签" FontSize="12" FontWeight="Bold" Margin="0,0,0,3"/>
+      <TextBlock Text="多个标签需同时满足（AND），选得越多结果越少；超过 8 个会自动取消并提示。" FontSize="11" Opacity="0.58" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      <WrapPanel>
+        <CheckBox Name="Tag3859" Content="多人" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1685" Content="合作" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3843" Content="在线合作" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3841" Content="本地合作" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1775" Content="玩家对战" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag6730" Content="玩家对战环境" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag128" Content="大型多人在线" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4182" Content="单人" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1695" Content="开放世界" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1662" Content="生存" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1643" Content="建造" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3810" Content="沙盒" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag7332" Content="基地建设" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3834" Content="探索" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1664" Content="解谜" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1667" Content="恐怖" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1721" Content="心理恐怖" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3978" Content="生存恐怖" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1716" Content="类 Rogue" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3959" Content="轻度 Rogue" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag42804" Content="动作类 Rogue" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag29482" Content="类魂系列" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1687" Content="潜行" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1645" Content="塔防" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4325" Content="回合制战斗" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1676" Content="即时战略" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag12472" Content="管理" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag10235" Content="生活模拟" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4106" Content="动作冒险" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1663" Content="第一人称射击" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3814" Content="第三人称射击" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1774" Content="射击" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4158" Content="清版动作" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1743" Content="格斗" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1625" Content="平台游戏" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag699" Content="竞速" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1621" Content="音乐" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1752" Content="节奏" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag701" Content="体育" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1755" Content="太空" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3942" Content="科幻" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1684" Content="奇幻" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3835" Content="后末日" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag1666" Content="卡牌游戏" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4562" Content="卡通" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3964" Content="像素图形" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag3871" Content="2D" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+        <CheckBox Name="Tag4166" Content="氛围" Tag="limit|tags|8|TagCountText|个标签|最多只能选择 8 个标签，请先取消一个已选标签" Margin="0,0,16,7"/>
+      </WrapPanel>
+    </StackPanel>
+  </Expander>
+
+  <Border Height="1" Background="#22000000" Margin="0,0,0,10"/>
+
+  <TextBlock Text="3. 生成与保存" FontSize="13" FontWeight="Bold" Margin="0,0,0,5"/>
+  <TextBlock Text="保存目录（留空则保存到 下载\PCL+Steam折扣速报）" FontSize="11.5" Opacity="0.65" Margin="0,0,0,4"/>
+  <Grid Margin="0,0,0,10">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+    <TextBox Name="SaveDir" Height="30" VerticalContentAlignment="Center" Margin="0,0,8,0" ToolTip="例如 D:\Steam速报；留空使用默认目录：用户目录\Downloads\PCL+Steam折扣速报，支持 %USERPROFILE% 等环境变量"/>
+    <Button Content="打开保存目录" Grid.Column="1" Height="30" Padding="12,0" Tag="tool|tools/SteamDealCard.exe|opendir SaveDir={SaveDir}|StatusText|"/>
+  </Grid>
+
+  <Button Content="生成折扣速报图片" Height="40" HorizontalAlignment="Left" Padding="24,0" FontSize="14" FontWeight="Bold" Tag="tool|tools/SteamDealCard.exe|generate GameQuery={GameQuery} GameSelected={GameResults} PriceRange={PriceRange} MinPrice={MinPrice} MaxPrice={MaxPrice} SortMode={SortMode} TypeAction={TypeAction} TypeAdventure={TypeAdventure} TypeCasual={TypeCasual} TypeIndie={TypeIndie} TypeMMO={TypeMMO} TypeRacing={TypeRacing} TypeRPG={TypeRPG} TypeSimulation={TypeSimulation} TypeSports={TypeSports} TypeStrategy={TypeStrategy} TypeEarlyAccess={TypeEarlyAccess} TypeFreeToPlay={TypeFreeToPlay} Tag3859={Tag3859} Tag1685={Tag1685} Tag3843={Tag3843} Tag3841={Tag3841} Tag1775={Tag1775} Tag6730={Tag6730} Tag128={Tag128} Tag4182={Tag4182} Tag1695={Tag1695} Tag1662={Tag1662} Tag1643={Tag1643} Tag3810={Tag3810} Tag7332={Tag7332} Tag3834={Tag3834} Tag1664={Tag1664} Tag1667={Tag1667} Tag1721={Tag1721} Tag3978={Tag3978} Tag1716={Tag1716} Tag3959={Tag3959} Tag42804={Tag42804} Tag29482={Tag29482} Tag1687={Tag1687} Tag1645={Tag1645} Tag4325={Tag4325} Tag1676={Tag1676} Tag12472={Tag12472} Tag10235={Tag10235} Tag4106={Tag4106} Tag1663={Tag1663} Tag3814={Tag3814} Tag1774={Tag1774} Tag4158={Tag4158} Tag1743={Tag1743} Tag1625={Tag1625} Tag699={Tag699} Tag1621={Tag1621} Tag1752={Tag1752} Tag701={Tag701} Tag1755={Tag1755} Tag3942={Tag3942} Tag1684={Tag1684} Tag3835={Tag3835} Tag1666={Tag1666} Tag4562={Tag4562} Tag3964={Tag3964} Tag3871={Tag3871} Tag4166={Tag4166} SaveDir={SaveDir}|StatusText||ResultImage"/>
+
+  <TextBlock Text="运行状态" FontSize="12.5" FontWeight="Bold" Margin="0,12,0,4"/>
+  <TextBlock Name="StatusText" Text="等待操作：点击「生成折扣速报图片」开始生成。" FontSize="12.5" Opacity="0.85" TextWrapping="Wrap" MinHeight="38" Margin="0,0,0,8"/>
+
+  <Image Name="ResultImage" Stretch="Uniform" MaxHeight="470" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,2,0,8"/>
+
+  <TextBlock Text="提示：图片生成约需 5–15 秒（首次会下载封面素材）。若用指定游戏，会同时附带 8 款同期特惠推荐；若筛选结果不足 9 款，会用同价位热门折扣补足画面。" FontSize="11.5" Opacity="0.6" TextWrapping="Wrap" Margin="0,0,0,4"/>
+</StackPanel>
